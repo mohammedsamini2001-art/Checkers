@@ -1,0 +1,28 @@
+name: Checkers Rules Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  rules-tests:
+    name: Validate Rules Engine
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Godot 4.8
+        uses: solarlabyrinth/action-setup-godot@v3
+        with:
+          version: 4.8-stable
+
+      - name: Import and parse project
+        run: godot --headless --editor --path . --quit
+
+      - name: Run rules tests
+        run: godot --headless --path . --script res://tests/checkers_rules_test.gd
