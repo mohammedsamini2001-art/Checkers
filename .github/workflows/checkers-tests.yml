@@ -26,3 +26,6 @@ jobs:
 
       - name: Run rules tests
         run: godot --headless --path . --script res://tests/checkers_rules_test.gd
+
+      - name: Run game state tests
+        run: godot --headless --path . --script res://tests/checkers_game_state_test.gd
